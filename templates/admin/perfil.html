@@ -1,0 +1,30 @@
+{% load static %}
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi perfil | Tienda Choez</title>
+<link rel="stylesheet" href="{% static 'adminlte/plugins/fontawesome-free/css/all.min.css' %}">
+<link rel="stylesheet" href="{% static 'css/perfil.css' %}">
+<link rel="stylesheet" href="{% static 'css/foto.css' %}">
+</head><body>
+<form class="tarjeta" method="post" enctype="multipart/form-data">{% csrf_token %}
+  {% include "includes/foto.html" with nombre="foto" url=form.instance.foto.url icono="fa-user" forma="redonda" %}
+  <h1>{{ user.get_full_name|default:user.username }}</h1>
+  <p class="arroba">@{{ user.username }}</p>
+  <p class="rol">{{ user.nombre_rol }}</p>
+  {% for m in messages %}<p class="ok">{{ m }}</p>{% endfor %}
+  {% if form.errors %}<ul class="error">{% for c in form %}{% for e in c.errors %}<li>{{ c.label }}: {{ e }}</li>{% endfor %}{% endfor %}</ul>{% endif %}
+  <div class="dos"><input name="first_name" placeholder="Nombre" value="{{ form.first_name.value|default_if_none:'' }}" required>
+  <input name="last_name" placeholder="Apellido" value="{{ form.last_name.value|default_if_none:'' }}" required></div>
+  <input type="email" name="email" placeholder="Correo electrónico" value="{{ form.email.value|default_if_none:'' }}" required>
+  <input type="tel" name="telefono" placeholder="Número de celular" value="{{ form.telefono.value|default_if_none:'' }}" required>
+  <div class="dos"><select name="canton" required><option value="">Cantón</option>{% for c in manabi %}<option {% if form.canton.value == c %}selected{% endif %}>{{ c }}</option>{% endfor %}</select>
+  <select name="parroquia" data-actual="{{ form.parroquia.value|default_if_none:'' }}" required></select></div>
+  <input name="direccion" placeholder="Dirección" value="{{ form.direccion.value|default_if_none:'' }}" required>
+  <button>Guardar cambios</button>
+  <a href="{% url 'password_change' %}">Cambiar mi contraseña</a>
+  <a href="{% url 'tienda_inicio' %}">Volver a la tienda</a>
+</form>
+{{ manabi|json_script:"manabi" }}
+<script src="{% static 'js/ubicacion.js' %}"></script>
+<script src="{% static 'js/foto.js' %}"></script>
+</body></html>

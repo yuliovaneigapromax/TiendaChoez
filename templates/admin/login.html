@@ -1,0 +1,63 @@
+{% load static %}
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ingresar | Tienda Choez</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Raleway">
+<link rel="stylesheet" href="{% static 'adminlte/plugins/fontawesome-free/css/all.min.css' %}">
+<link rel="stylesheet" href="{% static 'css/login.css' %}"></head><body>
+<div class="wrapper">
+  <div class="form{% if registro %} form-horizontal{% endif %}">
+    <div class="title">Iniciar sesión</div>
+    <form method="post" action="{% url 'admin_login' %}" class="loginForm">{% csrf_token %}
+      <div class="profileImage"><i class="fas fa-user-circle"></i></div>
+      {% if form.errors %}<p class="error">Usuario o contraseña incorrectos.</p>{% endif %}
+      <div class="form-group"><i class="fas fa-envelope form-icon"></i>
+        <input type="text" name="username" placeholder="Correo o usuario" autocomplete="username" required></div>
+      <div class="form-group"><i class="fas fa-lock form-icon"></i>
+        <input type="password" name="password" placeholder="Contraseña" autocomplete="current-password" required></div>
+      <input type="hidden" name="next" value="{{ next }}">
+      <a class="olvido" href="{% url 'password_reset' %}">¿Olvidaste tu contraseña?</a>
+      <button type="submit">Iniciar sesión</button>
+    </form>
+  </div>
+  <div class="form{% if not registro %} form-horizontal{% endif %}">
+    <div class="title">Registro</div>
+    <form method="post" action="{% url 'registro' %}" class="signupForm">{% csrf_token %}
+      {% if registro.errors %}<ul class="error">{% for campo in registro %}{% for e in campo.errors %}<li>{{ e }}</li>{% endfor %}{% endfor %}</ul>{% endif %}
+      <div class="dos">
+      <div class="form-group"><i class="fas fa-id-card form-icon"></i>
+        <input type="text" name="first_name" placeholder="Nombre" autocomplete="given-name" value="{{ registro.first_name.value|default_if_none:'' }}" required></div>
+      <div class="form-group"><i class="fas fa-id-card form-icon"></i>
+        <input type="text" name="last_name" placeholder="Apellido" autocomplete="family-name" value="{{ registro.last_name.value|default_if_none:'' }}" required></div>
+      </div>
+      <div class="form-group"><i class="fas fa-user form-icon"></i>
+        <input type="text" name="username" placeholder="Usuario" autocomplete="username" value="{{ registro.username.value|default_if_none:'' }}" required></div>
+      <div class="form-group"><i class="fas fa-envelope form-icon"></i>
+        <input type="email" name="email" placeholder="Correo electrónico" autocomplete="email" value="{{ registro.email.value|default_if_none:'' }}" required></div>
+      <div class="form-group"><i class="fas fa-mobile-alt form-icon"></i>
+        <input type="tel" name="telefono" placeholder="Número de celular" autocomplete="tel" value="{{ registro.telefono.value|default_if_none:'' }}" required></div>
+      <div class="form-group"><i class="fas fa-lock form-icon"></i>
+        <input type="password" name="password1" placeholder="Contraseña" autocomplete="new-password" required></div>
+      <div class="form-group"><i class="fas fa-lock form-icon"></i>
+        <input type="password" name="password2" placeholder="Confirmar contraseña" autocomplete="new-password" required></div>
+      <div class="dos">
+      <div class="form-group"><select name="canton" required>{% for c in manabi %}{% if forloop.first %}<option value="">Cantón</option>{% endif %}<option {% if registro.canton.value == c %}selected{% endif %}>{{ c }}</option>{% endfor %}</select></div>
+      <div class="form-group"><select name="parroquia" data-actual="{{ registro.parroquia.value|default_if_none:'' }}" required></select></div>
+      </div>
+      <div class="form-group"><i class="fas fa-map-marker-alt form-icon"></i>
+        <input type="text" name="direccion" placeholder="Dirección" value="{{ registro.direccion.value|default_if_none:'' }}" required></div>
+      <button type="submit">Registrarme</button>
+    </form>
+  </div>
+</div>
+<a class="volver" href="{% url 'tienda_inicio' %}">Volver a la tienda</a>
+{{ manabi|json_script:"manabi" }}
+<script src="{% static 'js/ubicacion.js' %}"></script>
+<script>
+const tarjetas = document.querySelectorAll(".form");
+tarjetas.forEach(t => t.addEventListener("click", () => {
+  if (t.classList.contains("form-horizontal"))
+    tarjetas.forEach(x => x.classList.toggle("form-horizontal"));
+}));
+</script>
+</body></html>

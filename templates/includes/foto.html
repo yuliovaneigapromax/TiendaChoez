@@ -1,0 +1,12 @@
+<div class="foto-editor {{ forma }}">
+  <div class="vista" data-icono="{{ icono }}">{% if url %}<img src="{{ url }}" alt="">{% else %}<i class="fas {{ icono }}"></i>{% endif %}</div>
+  <details>
+    <summary title="Editar imagen"><i class="fas fa-pen"></i></summary>
+    <div class="menu">
+      <label><i class="fas fa-camera"></i> Agregar imagen<input type="file" name="{{ nombre }}" accept="image/*" hidden></label>
+      <button type="button" class="quitar"><i class="fas fa-trash"></i> Eliminar imagen</button>
+    </div>
+  </details>
+  <input type="checkbox" name="{{ nombre }}-clear" hidden>
+  <small class="aviso"></small>
+</div>

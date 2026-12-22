@@ -1,0 +1,12 @@
+.foto-editor{position:relative;width:126px;margin:0 auto 8px;text-align:center}
+.foto-editor .vista{display:grid;place-items:center;width:126px;height:126px;border:3px solid #2ff3e0;border-radius:16px;overflow:hidden;background:#132b32;color:#2ff3e0;font-size:3rem}
+.foto-editor.redonda .vista{border-radius:50%}
+.foto-editor .vista img{width:100%;height:100%;object-fit:cover}
+.foto-editor details{position:absolute;right:-6px;top:92px;z-index:5}
+.foto-editor summary{list-style:none;cursor:pointer;width:34px;height:34px;border-radius:50%;background:#2ff3e0;color:#041013;display:grid;place-items:center}
+.foto-editor summary::-webkit-details-marker{display:none}
+.foto-editor .menu{position:absolute;left:0;top:40px;width:180px;background:#0b1418;border:1px solid #2ff3e0;border-radius:10px;padding:6px;text-align:left}
+.foto-editor .menu label,.foto-editor .menu button{display:block;width:100%;margin:0;padding:9px 10px;border:0;border-radius:6px;background:none;color:#e8fbff;font:inherit;font-size:.85rem;text-transform:none;letter-spacing:0;text-align:left;cursor:pointer}
+.foto-editor .menu label:hover,.foto-editor .menu button:hover{background:#12333a}
+.foto-editor .menu button{color:#ff7b93}
+.foto-editor .aviso{display:block;width:240px;margin:6px 0 0 -57px;color:#8fd9d3}

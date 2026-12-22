@@ -1,0 +1,67 @@
+{% load static %}
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tienda Choez</title>
+<link rel="stylesheet" href="{% static 'css/tienda.css' %}"></head><body>
+<header><div class="ancho">
+  <div class="logo"><svg width="32" height="32" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#0b0a1a"/><path d="M12 18h24l-2 21H14z" fill="#fff"/><path d="M18 21v-6a6 6 0 0 1 12 0v6" fill="none" stroke="#ffaf53" stroke-width="3"/></svg>Tienda Choez</div>
+  <input id="buscar" type="search" placeholder="Buscar productos...">
+  <div class="acciones">
+    <button type="button" id="ver">🛒 <span id="cuenta">0</span></button>
+    {% if user.is_authenticated %}{% if user.is_superuser or user.rol != "CLIENTE" %}<a class="btn negro" href="{% url 'producto_lista' %}">📦 Inventario</a>{% endif %}<a class="usuario" href="{% url 'perfil' %}" style="text-decoration:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M2 22c0-5 4.500-8 10-8s10 3 10 8z"/></svg>{{ user.username }}</a><form method="post" action="{% url 'admin_logout' %}">{% csrf_token %}<button>Salir</button></form>
+    {% else %}<a class="btn" href="{% url 'admin_login' %}">Ingresar</a>{% endif %}
+  </div>
+</div><div id="carrito" hidden></div></header>
+<nav><div class="ancho">
+  <button class="activa" data-cat="">Todos</button>
+  {% for c in categorias %}<button data-cat="{{ c.pk }}">{{ c.nombre }}</button>{% endfor %}
+</div></nav>
+<section class="hero"><span class="etiqueta">Tienda de variedades</span>
+  <h1>Todo lo que necesitas, en Tienda Choez</h1>
+  <p>Productos de distintas categorías para tu día a día, con buenos precios.</p>
+  <a class="btn" href="#productos">Ver productos</a>
+</section>
+<main class="ancho" id="productos">
+  <h2>Todos los productos</h2><small><span id="total">{{ productos|length }}</span> productos encontrados</small>
+  <div class="rejilla">
+  {% for p in productos %}
+    <article class="card" data-cat="{{ p.categoria_id }}" data-nombre="{{ p.nombre }}" data-precio="{{ p.precio|stringformat:'s' }}">
+      <div class="foto">{% if p.imagen %}<img src="{{ p.imagen.url }}" alt="{{ p.nombre }}">{% else %}{{ p.nombre|slice:":1"|upper }}{% endif %}
+        {% if not p.stock %}<span class="agotado">Agotado</span>{% endif %}</div>
+      <span>{{ p.nombre }}</span><strong>${{ p.precio }}</strong>
+      <button class="negro agregar" {% if not p.stock %}disabled>Agotado{% else %}>🛒 Agregar al carrito{% endif %}</button>
+    </article>
+  {% empty %}<p>Pronto verás aquí nuestros productos.</p>{% endfor %}
+  </div>
+</main>
+<footer><div class="ancho"><strong>Tienda Choez</strong><p>Tu tienda de variedades en Ecuador.</p></div></footer>
+<script>
+const $ = s => document.querySelector(s), todos = s => document.querySelectorAll(s);
+let cat = "", pedido = [];
+function filtrar(){
+  let n = 0, q = $("#buscar").value.toLowerCase();
+  todos(".card").forEach(c => {
+    c.hidden = !((!cat || c.dataset.cat === cat) && c.dataset.nombre.toLowerCase().includes(q));
+    if (!c.hidden) n++;
+  });
+  $("#total").textContent = n;
+}
+$("#buscar").oninput = filtrar;
+todos("nav button").forEach(b => b.onclick = () => {
+  cat = b.dataset.cat;
+  todos("nav button").forEach(x => x.classList.toggle("activa", x === b));
+  filtrar();
+});
+function pintar(){
+  $("#cuenta").textContent = pedido.length;
+  const caja = $("#carrito");
+  caja.textContent = "";
+  pedido.forEach(p => caja.appendChild(document.createElement("div")).textContent = p.nombre + " $" + p.precio);
+  const total = pedido.reduce((s, p) => s + Number(p.precio), 0);
+  caja.appendChild(document.createElement("strong")).textContent = "Total: $" + total.toFixed(2);
+}
+todos(".agregar").forEach(b => b.onclick = () => { pedido.push(b.closest(".card").dataset); pintar(); });
+$("#ver").onclick = () => $("#carrito").hidden = !$("#carrito").hidden;
+pintar();
+</script>
+</body></html>

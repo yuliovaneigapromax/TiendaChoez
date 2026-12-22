@@ -1,0 +1,14 @@
+{% load static %}
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recuperar contraseña | Tienda Choez</title>
+<link rel="stylesheet" href="{% static 'css/login.css' %}">
+</head><body>
+<div class="panel">
+  <div class="title">Contraseña</div>
+  {% if mensaje %}<p style="padding:20px">{{ mensaje }}</p>
+  {% elif validlink == False %}<p style="padding:20px">El enlace ya no es válido. Pide uno nuevo.</p>
+  {% else %}<form method="post">{% csrf_token %}{{ form.as_p }}<button type="submit">Continuar</button></form>{% endif %}
+</div>
+{% if user.is_authenticated %}<a class="volver" href="{% url 'perfil' %}">Volver a mi perfil</a>{% else %}<a class="volver" href="{% url 'admin_login' %}">Volver a iniciar sesión</a>{% endif %}
+</body></html>

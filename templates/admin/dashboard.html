@@ -1,0 +1,11 @@
+{% extends "admin/base.html" %}
+{% block title %}Dashboard | Tienda Choez{% endblock %}
+{% block page_title %}Panel principal{% endblock %}
+{% block content %}
+<div class="row">
+  <div class="col-lg-3 col-6"><div class="small-box bg-info"><div class="inner"><h3>{{ total_productos }}</h3><p>Productos</p></div><div class="icon"><i class="fas fa-box"></i></div></div></div>
+  <div class="col-lg-3 col-6"><div class="small-box bg-success"><div class="inner"><h3>{{ total_categorias }}</h3><p>Categorías</p></div><div class="icon"><i class="fas fa-th"></i></div></div></div>
+  <div class="col-lg-3 col-6"><div class="small-box bg-danger"><div class="inner"><h3>{{ stock_bajo }}</h3><p>Stock bajo</p></div><div class="icon"><i class="fas fa-exclamation-triangle"></i></div></div></div>
+</div>
+<div class="card"><div class="card-header"><h3 class="card-title">Bienvenido a Tienda Choez</h3></div><div class="card-body">Administra el catálogo desde el menú lateral.</div></div>
+{% endblock %}

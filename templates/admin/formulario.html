@@ -1,0 +1,27 @@
+{% extends "admin/base.html" %}
+{% load static %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/foto.css' %}">{% endblock %}
+{% block page_title %}{% if object %}Editar{% else %}Agregar{% endif %} {{ nombre_modelo }}{% endblock %}
+{% block content %}
+<form method="post" enctype="multipart/form-data" class="ficha">{% csrf_token %}
+  {{ form.non_field_errors }}
+  <div class="campos">
+  {% for campo in form %}
+    <div class="campo {{ campo.name }}">
+    {% if campo.name == "imagen" %}
+      {% include "includes/foto.html" with nombre="imagen" url=campo.value.url icono="fa-image" %}
+    {% else %}
+      <label for="{{ campo.id_for_label }}">{{ campo.label }}</label>
+      {{ campo }}
+    {% endif %}
+      <div class="fallo">{{ campo.errors }}</div>
+    </div>
+  {% endfor %}
+  </div>
+  <div class="botones">
+    <a href="javascript:history.back()" class="cancelar">Cancelar</a>
+    <button class="guardar"><i class="fas fa-save"></i> Guardar</button>
+  </div>
+</form>
+<script src="{% static 'js/foto.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,13 @@
+.git
+.venv
+venv
+.idea
+.vscode
+__pycache__
+*.py[cod]
+.env
+*.sqlite3
+media
+staticfiles
+.pytest_cache
+.coverage
